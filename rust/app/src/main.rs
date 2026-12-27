@@ -69,6 +69,13 @@ fn command(args: &[String]) -> Option<i32> {
             setup::uninstall_all(&setup::Env::real(), true);
             0
         }
+        Some("update") => {
+            let failed = install::update();
+            if !failed.is_empty() {
+                show_report(&failed.join("\n"));
+            }
+            i32::from(!failed.is_empty())
+        }
         Some("install") => match second.filter(|a| !a.starts_with('-')) {
             Some(agent) => install::install_hooks(agent),
             None => {

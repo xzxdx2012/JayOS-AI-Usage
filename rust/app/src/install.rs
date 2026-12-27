@@ -24,6 +24,15 @@ pub fn install() -> Vec<String> {
     lines.iter().map(setup::Line::render).collect()
 }
 
+pub fn update() -> Vec<String> {
+    let me = std::env::current_exe().unwrap_or_default();
+    let env = Env::real();
+    crate::i18n::set_lang(crate::ui::settings::Settings::load().language);
+    let lines = setup::install_all(&env, &Plan::as_it_is(&env), &me, &stamp());
+    setup::launch(&env);
+    lines.iter().filter(|l| l.mark == setup::Mark::Fail).map(setup::Line::render).collect()
+}
+
 pub fn install_hooks(tool: &str) -> i32 {
     use jayos_hooks::register;
     let Some(agent) = register::MANAGED.into_iter().find(|a| a.key() == tool) else { return 2 };
