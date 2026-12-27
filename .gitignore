@@ -1,40 +1,6 @@
-# Per-user state and logs written next to the app
-unified-overlay-state.json
-unified-overlay-error.log
+target/
 *.log
-*.pid
-runtime/
-
-# Installer build output
-installer/payload.zip
-installer/*.syso
-installer/*.exe
-installer/.stage/
-
-# Runtime files the app writes next to itself
-requests/
-*-cache.json
-claude-profile.json
-claude-credential-preference.json
-hook-registrations.json
-overlay-history.json
-PROJECT-LOG.md
-
-# Test fixtures left behind by an aborted run
-tests/fixture-*/
-
-# Per-user data of the music, DeepSeek and self-check features
-media/
-debug-snapshots/
-snapshot.request
-lib/cache/
-backups/
-deepseek-budget.json
-deepseek-history.json
-deepseek-notice-cursor.json
-deepseek-api-key.txt
-deepseek-harness-token.txt
 *.tmp
+*.pid
 __pycache__/
-deepseek-api-key.dat
-unified-overlay.ready
+dist/

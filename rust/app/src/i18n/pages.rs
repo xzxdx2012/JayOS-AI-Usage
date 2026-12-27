@@ -1,0 +1,20 @@
+pub const T: &[super::Entry] = &[
+    ("Music", "音乐", "ミュージック", "Musique", "음악"),
+    ("Shelf", "Shelf", "Shelf", "Shelf", "Shelf"),
+    ("Nothing playing", "没有正在播放的音乐", "再生中の音楽はありません", "Aucune lecture en cours", "재생 중인 음악 없음"),
+    ("♪ Instrumental", "♪ 纯音乐", "♪ インストゥルメンタル", "♪ Instrumental", "♪ 연주곡"),
+    ("Files", "文件", "ファイル", "Fichiers", "파일"),
+    ("{0} files", "{0} 个文件", "{0} 個のファイル", "{0} fichiers", "파일 {0}개"),
+    ("Clear", "清空", "クリア", "Vider", "비우기"),
+    ("Drop to add to the Shelf", "松手放进 Shelf", "ドロップして Shelf に追加", "Relâchez pour ajouter au Shelf", "놓아서 Shelf에 추가"),
+    ("Clipboard", "剪贴板", "クリップボード", "Presse-papiers", "클립보드"),
+    (
+        "Copied text shows up here",
+        "复制的文字会出现在这里",
+        "コピーしたテキストがここに表示されます",
+        "Le texte copié s'affiche ici",
+        "복사한 텍스트가 여기에 표시됩니다",
+    ),
+    ("Copied ✓", "已复制 ✓", "コピーしました ✓", "Copié ✓", "복사됨 ✓"),
+    ("Drag files here", "把文件拖到这里", "ここにファイルをドラッグ", "Glissez des fichiers ici", "파일을 여기로 끌어 놓으세요"),
+];

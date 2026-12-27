@@ -1,0 +1,16 @@
+pub const T: &[super::Entry] = &[
+    ("Sounds", "提示音", "サウンド", "Sons", "알림음"),
+    ("When a task finishes", "任务完成时", "タスク完了時", "Quand une tâche se termine", "작업이 끝났을 때"),
+    ("When the AI needs you", "AI 需要你时", "AI があなたを必要とするとき", "Quand l’IA a besoin de vous", "AI가 사용자를 필요로 할 때"),
+    ("JayOS chime", "JayOS 提示音", "JayOS チャイム", "Carillon JayOS", "JayOS 차임"),
+    ("Windows sounds", "Windows 声音", "Windows サウンド", "Sons Windows", "Windows 소리"),
+    ("System notify", "系统通知", "システム通知", "Notification système", "시스템 알림"),
+    ("Message", "消息", "メッセージ", "Message", "메시지"),
+    ("Calendar", "日历", "カレンダー", "Agenda", "일정"),
+    ("Proximity", "感应", "近接通知", "Proximité", "근접 알림"),
+    ("Chimes", "风铃", "チャイム", "Carillon", "종소리"),
+    ("Your sounds", "我的声音", "自分のサウンド", "Vos sons", "내 소리"),
+    ("Add sound files…", "添加声音文件…", "サウンドファイルを追加…", "Ajouter des sons…", "소리 파일 추가…"),
+    ("Remove", "移除", "削除", "Retirer", "삭제"),
+    ("Sound files", "声音文件", "サウンドファイル", "Fichiers audio", "소리 파일"),
+];
