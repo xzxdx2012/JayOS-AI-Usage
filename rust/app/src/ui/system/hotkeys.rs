@@ -25,7 +25,8 @@ pub(super) extern "system" fn sys_wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
             _ => {}
         },
         (WM_APP_CMD, _) => exec(sys(|s| std::mem::take(&mut s.queue))),
-        (WM_APP_UPDATE, _) => on_update_result(),
+        (WM_APP_UPDATE, 0) => on_update_result(),
+        (WM_APP_UPDATE, _) => on_update_failed(),
         (WM_HOTKEY, id) => match id as i32 {
             crate::hotkeys::ID_TOGGLE => toggle_visible(),
             crate::hotkeys::ID_REFRESH => _ = with_app(|a| a.backend.act(Action::Refresh(None))),

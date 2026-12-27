@@ -128,6 +128,11 @@ impl Plan {
     pub fn everything() -> Self {
         Plan { agents: register::MANAGED.to_vec(), autostart: true, choices: None }
     }
+
+    pub fn as_it_is(env: &Env) -> Self {
+        let connected = |a: &AgentKind| matches!(env.hook_status(*a), Status::Installed | Status::Outdated);
+        Plan { agents: register::MANAGED.into_iter().filter(connected).collect(), autostart: env.run_key.enabled(), choices: None }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -303,6 +308,10 @@ pub fn swap_exe(src: &Path, dest: &Path, stamp: &str) -> io::Result<bool> {
         let _ = std::fs::remove_file(&new);
     }
     swapped.map(|()| true)
+}
+
+pub fn download_path(env: &Env, stamp: &str) -> PathBuf {
+    env.bin_dir.join(format!("{OLD_PREFIX}setup-{stamp}.exe"))
 }
 
 pub fn cleanup_old(bin_dir: &Path) -> usize {
@@ -595,6 +604,24 @@ mod tests {
         assert!(has(&second, "{0} was already connected", "Codex"), "{second:?}");
         assert!(!second.iter().any(|l| l.mark == Mark::Note), "no new Codex trust needed");
         assert_eq!(std::fs::read_to_string(&e.hooks.codex_hooks).unwrap(), before);
+    }
+
+    #[test]
+    fn an_update_changes_no_choice() {
+        let s = Sandbox::new("asis");
+        let e = &s.env;
+        s.dir(".claude");
+        s.dir(".codex");
+        install_all(e, &Plan { autostart: false, ..plan(&[AgentKind::Codex]) }, &s.file("v1.exe", "exe v1"), "a");
+        let file = download_path(e, "b");
+        std::fs::write(&file, "exe v2 longer").unwrap();
+        let lines = install_all(e, &Plan::as_it_is(e), &file, "b");
+        assert!(!lines.iter().any(|l| l.mark == Mark::Fail), "{lines:?}");
+        assert_eq!(std::fs::read_to_string(e.exe()).unwrap(), "exe v2 longer");
+        assert_eq!(e.hook_status(AgentKind::Codex), Status::Installed);
+        assert_eq!(e.hook_status(AgentKind::Claude), Status::NotInstalled, "hooks switched off by hand stay off");
+        assert!(e.run_key.get().is_none());
+        assert_eq!(cleanup_old(&e.bin_dir), 2, "the old program and the downloaded setup");
     }
 
     #[test]

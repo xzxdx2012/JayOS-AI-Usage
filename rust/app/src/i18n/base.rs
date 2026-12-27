@@ -103,6 +103,7 @@ pub const T: &[super::Entry] = &[
     ("Wine", "酒红", "ワイン", "Bordeaux", "와인"),
     ("Check for updates", "检查更新", "更新を確認", "Rechercher des mises à jour", "업데이트 확인"),
     ("Checking for updates…", "正在检查更新…", "更新を確認中…", "Recherche de mises à jour…", "업데이트 확인 중…"),
+    ("The update did not work. Click again to open the download page.", "更新没有成功，再点一次打开下载页", "更新できませんでした。もう一度クリックするとダウンロードページを開きます", "La mise à jour a échoué. Cliquez encore pour ouvrir la page de téléchargement", "업데이트하지 못했습니다. 다시 클릭하면 다운로드 페이지가 열립니다"),
     ("Update check failed", "检查更新失败", "更新を確認できませんでした", "Échec de la vérification", "업데이트 확인 실패"),
     ("Custom background colour", "自定义背景颜色", "背景色をカスタマイズ", "Couleur de fond personnalisée", "배경색 사용자 지정"),
     ("Cloud credit", "云端剩余额度", "クラウド残高", "Crédit cloud restant", "클라우드 잔여 크레딧"),

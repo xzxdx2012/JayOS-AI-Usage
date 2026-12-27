@@ -16,7 +16,7 @@ Download `JayOS-Setup.exe` from [Releases](../../releases/latest), run it and fo
 
 Made for 64-bit Windows 11.
 
-- **Update:** run a newer `JayOS-Setup.exe`; settings are kept.
+- **Update:** click the update button at the top of the panel. JayOS downloads the new version, checks it and restarts itself; settings are kept. Running a newer `JayOS-Setup.exe` works too.
 - **Uninstall:** Windows **Settings → Apps → Installed apps**.
 - **Coming from 0.0.4 or older** (the PowerShell version): the wizard finds it, says that the two are not compatible and uninstalls it before it installs this one. Its folder goes to the Recycle Bin; its settings are not carried over.
 

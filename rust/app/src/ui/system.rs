@@ -17,7 +17,7 @@ use super::shell::place::{cursor_px, info, monitor_at};
 use super::{App, State, with_app};
 use crate::i18n::{t, tf};
 use crate::state::Action;
-use crate::update::Release;
+use crate::update::{Release, SetupFile};
 
 mod types;
 pub use types::*;
@@ -42,6 +42,7 @@ struct Sys {
     update: Option<Release>,
     checking: bool,
     manual: bool,
+    loading: bool,
     notice: Option<(String, Option<Instant>)>,
     seen_version: u64,
     hotkeys_taken: Vec<String>,
@@ -70,7 +71,7 @@ pub fn update_available() -> Option<String> {
 }
 
 pub fn update_checking() -> bool {
-    sys(|s| s.checking && s.manual)
+    sys(|s| s.loading || s.checking && s.manual)
 }
 
 pub fn header_notice() -> Option<String> {
@@ -311,12 +312,17 @@ impl App {
     }
 
     pub(super) fn sys_update_button(&mut self) {
-        if let Some(r) = sys(|s| s.update.clone()) {
-            self.backend.act(Action::OpenUrl(r.page));
-        } else if start_update_check(true) {
-            self.say(t("Checking for updates…"), 0);
-        } else {
-            self.frame();
+        let (update, loading) = sys(|s| (s.update.clone(), s.loading));
+        match update {
+            _ if loading => self.frame(),
+            Some(Release { setup: Some(file), .. }) if live() => {
+                let mb = format!("{:.1}", file.size as f64 / 1e6);
+                start_update(file);
+                self.say(tf("Downloading: {0} MB", &[&mb]), 0);
+            }
+            Some(r) => self.backend.act(Action::OpenUrl(r.page)),
+            None if start_update_check(true) => self.say(t("Checking for updates…"), 0),
+            None => self.frame(),
         }
     }
 

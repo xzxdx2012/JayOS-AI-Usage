@@ -97,6 +97,15 @@ pub fn get(url: &str, headers: &[(&str, &str)]) -> Result<Reply, String> {
     finish(req.call())
 }
 
+pub fn download(url: &str, most: u64) -> Result<Vec<u8>, String> {
+    let req = request(url).config().timeout_global(Some(Duration::from_secs(300))).build();
+    let mut resp = req.call().map_err(|e| short_error(&e))?;
+    if resp.status().as_u16() != 200 {
+        return Err(format!("HTTP {}", resp.status().as_u16()));
+    }
+    resp.body_mut().with_config().limit(most).read_to_vec().map_err(|e| short_error(&e))
+}
+
 pub fn signed_get(url: &str, token: &str, headers: &[(&str, &str)]) -> Result<Reply, String> {
     let bearer = format!("Bearer {token}");
     get(url, &[&[("Authorization", bearer.as_str())], headers].concat())
