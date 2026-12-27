@@ -1,0 +1,5 @@
+target/
+target-*/
+shot-*.png
+*.bmp
+Cargo.toml.full
